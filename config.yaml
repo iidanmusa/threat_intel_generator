@@ -1,0 +1,69 @@
+# ─────────────────────────────────────────────────────────────
+# Threat Intelligence Aggregator — Configuration
+# Edit this file before running the tool.
+# ─────────────────────────────────────────────────────────────
+
+telegram:
+  bot_token: "YOUR_BOT_TOKEN_HERE"   # From @BotFather on Telegram
+  chat_id: "YOUR_CHAT_ID_HERE"       # Your personal or group chat ID
+
+# ── Keywords ────────────────────────────────────────────────
+# These are monitored across paste sites, feeds, and IOC data.
+# Add your org's domain, brand names, product names.
+keywords:
+  - "moniepoint"
+  - "hexforensics"
+  - "your-org-domain.com"
+
+# Financial sector context keywords — used to boost relevance scoring
+sector_keywords:
+  - "fintech"
+  - "Nigeria"
+  - "banking"
+  - "account takeover"
+  - "ATO"
+  - "credential stuffing"
+  - "OTP bypass"
+  - "SIM swap"
+  - "stealer"
+  - "infostealer"
+
+# ── API Keys ─────────────────────────────────────────────────
+# Leave blank ("") to skip that enrichment source.
+# Get free keys at:
+#   VirusTotal  → https://www.virustotal.com/gui/join-us
+#   AbuseIPDB   → https://www.abuseipdb.com/register
+#   OTX         → https://otx.alienvault.com (free account)
+api_keys:
+  virustotal: ""
+  abuseipdb:  ""
+  otx:        ""
+
+# ── Schedule (minutes between each run) ─────────────────────
+schedule:
+  abuse_ch:      60    # URLhaus, Feodo, MalwareBazaar
+  rss_feeds:     30    # Threat intel blogs
+  paste_monitor: 20    # Paste site keyword monitoring
+  otx:           120   # AlienVault OTX pulses
+  daily_digest:  480   # Full digest summary (every 8 hours)
+
+# ── RSS Feed Sources ─────────────────────────────────────────
+rss_feeds:
+  - name: "BleepingComputer"
+    url:  "https://www.bleepingcomputer.com/feed/"
+  - name: "The Hacker News"
+    url:  "https://feeds.feedburner.com/TheHackersNews"
+  - name: "Krebs on Security"
+    url:  "https://krebsonsecurity.com/feed/"
+  - name: "SANS ISC"
+    url:  "https://isc.sans.edu/rssfeed.xml"
+  - name: "abuse.ch Blog"
+    url:  "https://abuse.ch/blog/feed/"
+  - name: "Cisco Talos"
+    url:  "https://blog.talosintelligence.com/feeds/posts/default"
+
+# ── Alert Thresholds ─────────────────────────────────────────
+# Minimum AbuseIPDB confidence score to trigger an alert (0-100)
+abuseipdb_min_score: 50
+# Minimum VirusTotal detections to trigger an alert
+vt_min_detections: 3

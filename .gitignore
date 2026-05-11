@@ -1,0 +1,19 @@
+# Database (contains sensitive IOC data)
+*.db
+*.db-shm
+*.db-wal
+
+# Logs
+*.log
+
+# API keys and config with real credentials
+# Rename config.yaml to config.example.yaml before committing
+# and fill in real values locally
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.env
+venv/
+.venv/
